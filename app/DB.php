@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App;
 
@@ -21,12 +21,17 @@ class DB
         ];
 
         try {
+            
+            // $this->pdo = new PDO('mysql:host=db;dbname=my_db', 'root', 'root');
+
             $this->pdo = new PDO(
                 $config['driver'] . ':host=' . $config['host'] . ';dbname=' . $config['database'],
                 $config['user'],
                 $config['pass'],
                 $config['options'] ?? $defaultOptions
             );
+            // $this->pdo = new PDO('mysql:host=db;dbname=my_db', 'root', 'root');
+
         } catch (\PDOException $e) {
             throw new \PDOException($e->getMessage(), (int) $e->getCode());
         }
